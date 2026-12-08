@@ -489,8 +489,8 @@ svg{display:block;}
 #s-lemma2 .def{padding-left:18px;padding-right:18px;}
 #s-lemma2 .def .label{margin-right:12px;}
 #s-lemma2 [data-step]{display:flex;flex-direction:column;gap:8px;}
-#s-lemma2 .caserow{flex-direction:row;gap:28px;align-items:flex-start;}
-#s-lemma2 .caserow p{flex:1;}
+#s-lemma2 .caserow{display:block;}
+#s-lemma2 .caserow figure{float:right;margin:0 0 8px 28px;}   /* the lines below the picture use the full width */
 #s-lemma2 figure{margin:0;}
 #s-lemma2 figure > div{display:flex;flex-direction:row-reverse;align-items:flex-end;gap:4px;}
 #s-lemma2 svg line,#s-lemma2 svg circle{transition:opacity .3s,stroke-width .3s;}
@@ -812,7 +812,7 @@ svg{display:block;}
 
 <section class="slide" id="s-glb" data-steps="4" data-section="Graph LB" data-title="Theorem">
   <div class="anote" data-at="3"><p class="anote-h">Note for Anne Driemel<span class="anote-x" aria-label="Close">×</span></p><p>Paper does not give any specific constants, I'm using $c := 1/(8\sqrt{32})$ and $\lambda_0 := 1$ here in order to be able to brush them away as "mere calculations".</p><p>The lowest "Proof:" is clickable (that's the aforementioned mere calculations), but I won't go into it unless someone asks.</p></div>
-  <div class="anote" data-at="4"><p class="anote-h">Note for Anne Driemel<span class="anote-x" aria-label="Close">×</span></p><p>Here I'm saying that we're pretty much done with the Graph LB proof now, what's left is a sublemma "Lemma $\forall L \ge 2$: $G(L, t)$ is $L^4/32$-expanding" with a very minimal set of hypotheses. We'll be proving it on the next slides.</p></div>
+  <div class="anote" data-at="4"><p class="anote-h">Note for Anne Driemel<span class="anote-x" aria-label="Close">×</span></p><p>Here I'm saying that we're pretty much done with the Graph LB proof now, what's left is a sublemma "Lemma $G(L, t)$ is $L^4/32$-expanding" which stands on its own and doesn't require any further hypotheses. We'll be proving this lemma on the next slides.</p></div>
   <div class="content">
     <h2>Theorem</h2>
     <div class="def gpbox">
@@ -843,7 +843,7 @@ svg{display:block;}
         <svg class="gpcirc" data-step="4" aria-hidden="true"></svg>
         <div class="def noph gplembox" data-step="4">
           <p class="dh"><span class="label">Lemma</span></p>
-          <p>$\forall L \ge 2:$ $G(L, t)$ is $L^4/32$-expanding.</p>
+          <p>$G(L, t)$ is $L^4/32$-expanding.</p>
         </div>
       </div>
     </div>
@@ -958,7 +958,7 @@ svg{display:block;}
     <h2>Lemma 3</h2>
     <div class="def">
       <p class="dh"><span class="label">Lemma</span>Small Boundary</p>
-      <p>If $L \ge 2$ and $\tau \in T$ ($\eta_\tau = 1$ and $\delta_\tau < 2$), then translate $\tau$ contains at least $L^2/2$ vertices of $B'$.</p>
+      <p>If $\tau \in T$ ($\eta_\tau = 1$ and $\delta_\tau < 2$), then translate $\tau$ contains at least $L^2/2$ vertices of $B'$.</p>
       <div data-step="1">
         <p><span class="label">Proof.</span>Recalling the definitions of $\eta_\tau$ and $\delta_\tau$:</p>
         <div class="recall">
@@ -975,8 +975,8 @@ svg{display:block;}
         </div>
       </div>
       <div class="caserow" data-step="2">
-        <p>Since $\delta_\tau < 2$, translate $\tau$ owns at most one boundary vertex, and it is not the anchor vertex of the doubled cell (because $\eta_\tau = 1$).<br>So, wlog, no boundary vertex owned by translate $\tau$ is on the bottom row.<span class="sbwalk">Going right from the doubled cell, the bottom row is occupied.<br>Going up from the bottom row, all columns but at most one are occupied.</span>So translate $\tau$ contains at least $L(L - 1)$ vertices of $B'$.<span class="lastln">Since $L \ge 2$, translate $\tau$ contains at least $L^2/2$ vertices of $B'$.<span class="qedsq"></span></span></p>
         <figure><div id="fig-sb1"></div></figure>
+        <p>Since $\delta_\tau < 2$, translate $\tau$ owns at most one boundary vertex, and it is not the anchor vertex of the doubled cell (because $\eta_\tau = 1$).<br>So, wlog, no boundary vertex owned by translate $\tau$ is on the bottom row.<span class="sbwalk">Going right from the doubled cell, the bottom row is occupied.<br>Going up from the bottom row, all columns but at most one are occupied.</span>So translate $\tau$ contains at least $L(L - 1)$ vertices of $B'$.<span class="lastln">If $L \ge 2$, then $L(L - 1) \ge L^2/2$, so translate $\tau$ contains at least $L^2/2$ vertices of $B'$.<br>If $L = 1$, then translate $\tau$ contains $2 \ge L^2/2$ vertices of $B'$ (because $\eta_\tau = 1$).<span class="qedsq"></span></span></p>
       </div>
     </div>
   </div>
@@ -1024,7 +1024,7 @@ svg{display:block;}
   <div class="content">
     <h2>Proof</h2>
     <div class="def">
-      <p class="dh"><span class="label">Lemma</span>∀ L ≥ 2: G(L, t) is L⁴/32-expanding.</p>
+      <p class="dh"><span class="label">Lemma</span>G(L, t) is L⁴/32-expanding.</p>
       <div class="pfintro" data-step="1">
         <p><span class="label">Proof.</span>Introduce $\displaystyle |B'| \le \dfrac{L^4}{32}$. We want to prove $|B'| \le |N(B')|$.</p>
         <p>By <b>Lemma 1</b>: $\displaystyle |N(B')| = |B'| - \sum_\tau \eta_\tau + \delta$, we want to prove $\displaystyle \sum_\tau \eta_\tau \le \delta$.</p>
@@ -1032,7 +1032,7 @@ svg{display:block;}
       <div class="chain">
         <span data-step="2"><span>$\displaystyle\sum_\tau \eta_\tau \le \sum_\tau \frac{\delta_\tau}{2} + \overset{\displaystyle\hphantom{\frac12\sqrt{\frac{|B'|}{2}}}}{|T|}$</span></span><span class="why" data-step="2"><span><b>Lemma 2</b>: $\displaystyle\sum_\tau \eta_\tau \le \sum_\tau \frac{\delta_\tau}{2} + |T|$</span></span>
         <span data-step="3"><span>$\displaystyle\phantom{\sum_\tau \eta_\tau} \le \overset{\displaystyle\hphantom{\sum_\tau \frac{\delta_\tau}{2}}}{\frac{\delta}{2}} + \overset{\displaystyle\hphantom{\frac12\sqrt{\frac{|B'|}{2}}}}{|T|}$</span></span><span class="why" data-step="3"><span>$\displaystyle\sum_\tau \delta_\tau \le \delta$, since $\delta_\tau$ does not count top and right borders</span></span>
-        <span data-step="4"><span>$\displaystyle\phantom{\sum_\tau \eta_\tau} \le \overset{\displaystyle\hphantom{\sum_\tau \frac{\delta_\tau}{2}}}{\frac{\delta}{2}} + \overset{\displaystyle\hphantom{\frac12\sqrt{\frac{|B'|}{2}}}}{\frac{2|B'|}{L^2}}$</span></span><span class="why" data-step="4"><span><b>Lemma 3</b>: if $L \ge 2$ and $\tau \in T$, then translate $\tau$ contains at least $L^2/2$ vertices of $B'$,<br>so $\displaystyle |B'| \ge |T| \cdot \frac{L^2}{2}$</span></span>
+        <span data-step="4"><span>$\displaystyle\phantom{\sum_\tau \eta_\tau} \le \overset{\displaystyle\hphantom{\sum_\tau \frac{\delta_\tau}{2}}}{\frac{\delta}{2}} + \overset{\displaystyle\hphantom{\frac12\sqrt{\frac{|B'|}{2}}}}{\frac{2|B'|}{L^2}}$</span></span><span class="why" data-step="4"><span><b>Lemma 3</b>: if $\tau \in T$, then translate $\tau$ contains at least $L^2/2$ vertices of $B'$,<br>so $\displaystyle |B'| \ge |T| \cdot \frac{L^2}{2}$</span></span>
         <span data-step="5"><span>$\displaystyle\phantom{\sum_\tau \eta_\tau} \le \overset{\displaystyle\hphantom{\sum_\tau \frac{\delta_\tau}{2}}}{\frac{\delta}{2}} + \frac12\sqrt{\frac{|B'|}{2}}$</span></span><span class="why" data-step="5"><span><b>Hypothesis</b>: $\displaystyle |B'| \le \frac{L^4}{32}$</span></span>
         <span data-step="6"><span style="position:relative;top:5px">$\displaystyle\phantom{\sum_\tau \eta_\tau} \le \overset{\displaystyle\hphantom{\sum_\tau \frac{\delta_\tau}{2}}}{\delta}\vphantom{\sqrt{\frac{|B'|}{2}}}$</span></span><span class="why" data-step="6"><span><b>Lemma 4</b>: $\displaystyle\delta \ge \sqrt{\frac{|B'|}{2}}$</span></span>
       </div>
@@ -1507,7 +1507,7 @@ gridGraph("fig-glb", { k: 6, L: 3, sc: 42, o: 12, r: 5, shade: false, dims: true
 // Graph LB title slide: G(3, 2) on its own
 gridGraph("fig-glbtitle", { k: 6, L: 3, sc: 62, o: 12, r: 6.5, shade: false });
 /* Theorem slide, press 4: an orange hand-drawn loop around "G(L, t) is L⁴/32-expanding [...]",
-   and above it the lemma that line uses, to show that it needs no hypothesis from "Use ..." except L ≥ 2 */
+   and above it the lemma that line uses, to show that it needs no hypothesis from "Use ..." */
 /* an orange loop in `svg` around the elements `els`, in the coordinates of `box`; returns the elements' bounds [left, top, right, bottom] */
 function handLoop(svg, box, els, animate) {
   const b = box.getBoundingClientRect(), k = b.width / box.offsetWidth;
@@ -1539,8 +1539,9 @@ const drawProofLoop = (step, animate) => {
   const svg = sl.querySelector(".gpcirc"), lem = sl.querySelector(".gplembox");
   svg.innerHTML = "";
   if (step < 4) return;
-  const [x0, y0] = handLoop(svg, box, [...sl.querySelectorAll(".gplem")], animate);
-  lem.style.left = x0 + 330 + "px";
+  const [, y0] = handLoop(svg, box, [...sl.querySelectorAll(".gplem")], animate);
+  const loop = svg.querySelector("path").getBBox();
+  lem.style.left = loop.x + loop.width + 1.5 - lem.offsetWidth + "px";   // its right edge at the right end of the loop's stroke
   lem.style.top = y0 - 26 + "px";
 };
 
