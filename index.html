@@ -258,6 +258,7 @@ svg{display:block;}
 :is(#s-thispaper, #s-recap, #s-summary) .tparr{font-size:30px;line-height:1;margin:15px 0;}   /* the ⇓ is placed over the Lower Bound column by placeArrow */
 #s-thispaper .smbox{transition:transform .6s ease-in-out,height .4s ease-in-out;box-sizing:border-box;}
 #s-thispaper.ov-nofoot .ptab :is(.pfoot, .pbrace){visibility:collapse;}   /* before press 3 the box has no room for the statements, but the columns keep their widths */
+#s-thispaper.ov-nofoot .ptab tr:has(+ .pfoot) td{border-bottom-color:transparent;}   /* no line under the last row while the box ends there */
 :is(#s-thispaper, #s-recap, #s-summary, #s-gptitle) .tpgrid{display:grid;grid-template-columns:repeat(4, max-content);align-items:center;column-gap:14px;row-gap:20px;}
 :is(#s-thispaper, #s-recap, #s-summary, #s-glbtitle, #s-gptitle) .nw{white-space:nowrap;}
 :is(#s-thispaper, #s-recap, #s-summary) .def.smbox{padding:12px 24px 10px;}
